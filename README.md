@@ -1,43 +1,28 @@
 # Orion Engineering Framework
 
-A community-oriented starting point for reliable AI-assisted software engineering.
+An early-stage MIT-licensed open-source framework for reliable AI-assisted software engineering: bounded assignments, independent review, verifiable evidence and durable recovery.
 
-## Status
+## What's available
 
-Early-stage public project. This repository starts with an engineering workflow and a reusable review checklist. Executable tooling is planned, not yet released.
+This public starter edition adapts selected original design materials from the Orion Engineering Framework v1.1. It is not a complete port of the private implementation.
 
-## Goals
+- [Engineering workflow](docs/engineering-workflow.md): state transitions, verification, ownership and recovery.
+- [Agent roles](docs/agent-roles.md): coordinator, implementer, reviewer and governance boundaries.
+- [Assignment template](templates/assignment.md): define a bounded task before implementation.
+- [Checkpoint template](templates/checkpoint.md): preserve progress and uncertainty across interruptions.
+- [Evidence JSON Schema](schemas/evidence.schema.json): a machine-readable receipt structure using JSON Schema Draft 2020-12.
 
-- Define an explicit scope and acceptance criteria before implementation.
-- Separate implementation from independent review.
-- Make test evidence traceable to a precise revision.
-- Preserve checkpoints and recover safely after interrupted work.
-- Keep credentials and privileged execution outside routine agent access.
-- Use focused development checks and reserve expensive verification for release candidates.
+## Getting started
 
-## Starter workflow
+Copy the assignment and checkpoint templates into your own engineering records. Adopt the workflow explicitly, tailor concurrency and required checks to your project, and keep review identities distinct. Validate evidence with a Draft 2020-12-compatible JSON Schema validator; perform the documented semantic and provenance checks separately.
 
-1. Record the objective, allowed changes, exclusions, and acceptance criteria.
-2. Implement the smallest coherent change on an isolated branch.
-3. Run focused tests and record the exact revision and results.
-4. Ask an independent reviewer to inspect the diff, failure cases, and evidence.
-5. Resolve findings before release verification.
-6. Require explicit approval for privileged or irreversible operations.
-7. Record the final result and remaining limitations in a durable handoff.
+## Status and limitations
 
-## Reusable review checklist
-
-- [ ] Scope and exclusions are clear.
-- [ ] Tests cover normal and adverse behavior.
-- [ ] Evidence identifies the exact tested revision.
-- [ ] Interrupted work has a documented recovery path.
-- [ ] Credentials and private data are excluded from commits and logs.
-- [ ] Release and deployment approvals are distinct.
-- [ ] Independent findings and unresolved risks are recorded.
+Design and templates only. No orchestration engine, privilege sandbox or automated registry is released here. The public schema generalizes environment labels from the internal design and does not claim compatibility with internal records. Schema validity and digests alone cannot prove authenticity, execution or permission. The private product, credentials, operational configurations and financial logic are not included.
 
 ## Contributing
 
-Genuine issues, documentation improvements, and practical examples are welcome. Please explain the problem, expected behavior, and how a proposed change can be verified. Do not submit credentials, proprietary code, or private infrastructure details.
+Useful examples, adverse-case tests and implementation proposals are welcome. Include a concrete problem, acceptance criteria and verification steps. Do not submit private data, secrets or proprietary code.
 
 ## License
 
